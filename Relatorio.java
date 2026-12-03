@@ -11,6 +11,26 @@ public class Relatorio {
     private tipoRelatorio tipo;
 }
 
+public void exibirInformacoes() {
+    System.out.println("===== INFORMAÇÕES DO RELATÓRIO =====");
+    System.out.println("ID: " + idRelatorio);
+    System.out.println("Data de geração: " + dataGeracao);
+    System.out.println("Tipo: " + tipo);
+}
+
+public static void main(String[] args) {
+
+    Relatorio relatorio = new Relatorio(
+        1,
+        LocalDateTime.now(),
+        tipoRelatorio.RESUMO_PEDIDOS
+    );
+
+    relatorio.gerarRelatorio();
+
+    relatorio.exibirInformacoes();
+}
+
 // Constructor
 public Relatorio(int idRelatorio, LocalDateTime dataGeracao, tipoRelatorio tipo) {
     this.idRelatorio = idRelatorio;
